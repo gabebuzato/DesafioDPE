@@ -8,11 +8,14 @@ API_URL = "https://testedefensoriapr.pythonanywhere.com/precos"
 def root():
     return {"status": "ok", "message": "API funcionandp"}
 
-@app.get("/precos")
-def get_precos():
+@app.get("/precos/{data_atual}")
+def get_precos(data_atual: str):
     try:
         response = requests.get(API_URL, timeout=10) # Timeout para a requisição
-        return response.json() # Devolve os dados já em json
+        return {
+            "data_atual": data_atual,
+            "precos": response.json()
+        } # Devolve os dados já em json
 
     except requests.exceptions.HTTPError as erro:
         raise HTTPException(status_code=response.status_code, detail=str(erro)) # dispara uma exceção, recebendo o parâmetro de erro e status code
